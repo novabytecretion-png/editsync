@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORIGIN</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="chat-card">
+        <header class="app-header">
+          <div class="logo" aria-hidden="true">O</div>
+          <div>
+            <p class="eyebrow">Personal AI Agent</p>
+            <h1>ORIGIN</h1>
+          </div>
+        </header>
+        <section id="messages" class="messages" aria-live="polite">
+          <div class="empty-state">
+            <h2>Start a local conversation</h2>
+            <p>Phase 2 keeps long-term memory separate from temporary chat history.</p>
+          </div>
+        </section>
+        <div id="error" class="error" hidden></div>
+        <footer class="composer">
+          <textarea id="message-input" aria-label="Message ORIGIN" placeholder="Type a message…" rows="2"></textarea>
+          <div class="actions">
+            <button id="clear-button" class="secondary" type="button">Clear chat</button>
+            <button id="send-button" type="button">Send</button>
+          </div>
+        </footer>
+      </section>
+
+      <aside class="memory-card">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">User-controlled</p>
+            <h2>Memory</h2>
+          </div>
+          <select id="memory-filter" aria-label="Filter memories by category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <form id="memory-form" class="memory-form">
+          <select id="memory-category" aria-label="Memory category" required></select>
+          <textarea id="memory-content" aria-label="Memory content" placeholder="Example: I prefer Hinglish explanations." rows="3" required></textarea>
+          <select id="memory-importance" aria-label="Memory importance">
+            <option value="1">Low</option>
+            <option value="2" selected>Normal</option>
+            <option value="3">Important</option>
+            <option value="5">Critical</option>
+          </select>
+          <button type="submit">Save memory</button>
+        </form>
+        <div id="memory-error" class="error" hidden></div>
+        <div id="memory-list" class="memory-list"></div>
+        <button id="clear-memories-button" class="danger" type="button">Clear all memories</button>
+      </aside>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

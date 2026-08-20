@@ -1,0 +1,13 @@
+{
+  "name": "origin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node packages/server/src/index.js",
+    "test": "node --test \"packages/**/*.test.js\"",
+    "lint": "node --check packages/server/src/index.js && node --check packages/server/src/app.js && node --check packages/models/src/index.js && node --check packages/conversation/src/index.js && node --check packages/config/src/index.js && node --check packages/logging/src/index.js && node --check packages/shared/src/index.js && node --check packages/memory/src/index.js",
+    "format:check": "node scripts/check-format.js",
+    "build": "node scripts/check-format.js"
+  }
+}
